@@ -31,7 +31,7 @@ export class UserDataSource extends RESTDataSource {
    * @returns O usuário que possui o ID passado.
    */
   async getUser(id) {
-    return this.get(id, {
+    return this.get(encodeURIComponent(id), {
       cacheOptions: { ttl: 60 },
     });
   }

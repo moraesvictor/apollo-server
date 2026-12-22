@@ -56,3 +56,23 @@ test('unknown ids return a 404 error and no data', async (t) => {
     assert.equal(errors[0].extensions.response.status, 404);
   }
 });
+
+test('ids cannot point the server to another address', async (t) => {
+  const { query, requests, restUrl } = await setup(t);
+  const ids = [`${restUrl}/posts/860`, '../posts/860', '115?x=1'];
+
+  for (const id of ids) {
+    const { data, errors } = await query(
+      'query ($id: ID!) { user(id: $id) { id } }',
+      { id },
+    );
+
+    assert.equal(data, null);
+    assert.match(errors[0].message, /^404/);
+  }
+
+  assert.deepEqual(
+    requests,
+    ids.map((id) => `/users/${id}`),
+  );
+});

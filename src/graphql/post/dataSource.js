@@ -18,7 +18,7 @@ export class PostDataSource extends RESTDataSource {
   }
 
   async getPost(id) {
-    return this.get(id, {
+    return this.get(encodeURIComponent(id), {
       cacheOptions: { ttl: 60 },
     });
   }
