@@ -5,8 +5,8 @@ import { RESTDataSource } from '@apollo/datasource-rest';
  * para realizar os métodos HTTP de uma API Rest e fazer o CRUD de usuários
  */
 export class UserDataSource extends RESTDataSource {
-  constructor() {
-    super();
+  constructor(options) {
+    super(options);
     this.baseURL = `${process.env.API_URL}/users/`;
   }
 
@@ -31,7 +31,7 @@ export class UserDataSource extends RESTDataSource {
    * @returns O usuário que possui o ID passado.
    */
   async getUser(id) {
-    return this.get(id, {
+    return this.get(encodeURIComponent(id), {
       cacheOptions: { ttl: 60 },
     });
   }

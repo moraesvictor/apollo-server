@@ -1,15 +1,13 @@
 import { RESTDataSource } from '@apollo/datasource-rest';
-import { makeDataLoader } from '../utils/dataloader.js';
 
 /**
  * Classe que extende o a classe RESTdataSource do Apollo
  * para realizar os métodos HTTP de uma API Rest e fazer o CRUD de posts de usuários
  */
 export class PostDataSource extends RESTDataSource {
-  constructor() {
-    super();
+  constructor(options) {
+    super(options);
     this.baseURL = `${process.env.API_URL}/posts/`;
-    this.dataLoader = makeDataLoader(this.getPosts.bind(this), 'posts');
   }
 
   async getPosts(urlParams = {}) {
@@ -20,7 +18,7 @@ export class PostDataSource extends RESTDataSource {
   }
 
   async getPost(id) {
-    return this.get(id, {
+    return this.get(encodeURIComponent(id), {
       cacheOptions: { ttl: 60 },
     });
   }
