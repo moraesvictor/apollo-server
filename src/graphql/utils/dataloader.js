@@ -51,31 +51,16 @@ import DataLoader from 'dataloader';
  * https://www.youtube.com/watch?v=OQTnXNCDywA
  */
 
-export const makeDataLoader = (getRoute, path) =>
-  new DataLoader(async (ids) => {
-    /**
-     * Junção dos parâmetros da URL para o caso de USERS.
-     */
-    const userUrlQuery = ids.reduce((url, newParam) => url + `&id=${newParam}`);
-    /**
-     * Junção dos parâmetros da URL para o caso de POSTS.
-     */
-    const postUrlQuery = ids.reduce(
-      (url, newParam) => url + `&userId=${newParam}`,
-    );
+export const makeDataLoader = (getRoute, path) => {
+  const key = path === 'posts' ? 'userId' : 'id';
 
-    /**
-     * Resposta da API através da função getRoute para o caso de USERS
-     */
-    const responseUsers = await getRoute(`?id=${userUrlQuery}`, path);
-    /**
-     * Resposta da API através da função getRoute para o caso de POSTS
-     */
-    const posts = await getRoute(`?iuserId=${postUrlQuery}`, path);
-
-    const users = await responseUsers.json();
+  return new DataLoader(async (ids) => {
+    const query = ids.map((id) => `${key}=${encodeURIComponent(id)}`).join('&');
+    const response = await getRoute(`?${query}`, path);
+    const items = await response.json();
 
     if (path === 'posts')
-      return ids.map((id) => posts.filter((post) => post.userId === id));
-    return ids.map((id) => users.find((user) => user.id === id));
+      return ids.map((id) => items.filter((post) => post.userId === id));
+    return ids.map((id) => items.find((user) => user.id === id));
   });
+};
