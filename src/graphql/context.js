@@ -12,6 +12,5 @@ export const context = () => {
       (_) => getRoute(fetch)(_, 'posts'),
       'posts',
     ),
-    getRoute: getRoute(fetch),
   };
 };

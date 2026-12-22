@@ -7,7 +7,7 @@ const ids = (items) => items.map(({ id }) => id);
 const byIndexRef = (items) =>
   [...items].sort((a, b) => a.indexRef - b.indexRef).map((i) => i.indexRef);
 
-for (const field of ['posts']) {
+for (const field of ['posts', 'users']) {
   test(`${field} applies _start and _limit`, async (t) => {
     const { db, query } = await setup(t);
     const { data } = await query(
