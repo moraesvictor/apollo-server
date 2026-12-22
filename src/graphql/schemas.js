@@ -1,4 +1,4 @@
-import { gql } from 'apollo-server';
+import { gql } from 'graphql-tag';
 import { userTypeDefs } from './user/userTypeDefs.js';
 import { userResolvers } from './user/userResolvers.js';
 import { postTypeDefs } from './post/postTypeDefs.js';

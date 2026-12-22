@@ -21,14 +21,13 @@
   },
   "homepage": "https://github.com/moraesvictor/apollo-server#readme",
   "dependencies": {
-    "@apollo/datasource-rest": "^5.0.2",
-    "apollo-server": "^3.11.1",
-    "dataloader": "^2.1.0",
-    "dotenv": "^16.0.3",
-    "faker": "^6.6.6",
-    "graphql": "^16.6.0",
-    "json-server": "^0.17.1",
-    "node-fetch": "^3.3.0"
+    "@apollo/datasource-rest": "^6.5.0",
+    "@apollo/server": "^6.0.1",
+    "dataloader": "^2.2.3",
+    "dotenv": "^16.6.1",
+    "graphql": "^17.1.0",
+    "graphql-tag": "^2.13.0",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^5.45.0",
@@ -38,8 +37,12 @@
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-react": "^7.31.11",
     "eslint-plugin-react-hooks": "^4.6.0",
+    "json-server": "^0.17.4",
     "nodemon": "^2.0.20",
     "prettier": "^2.8.0",
     "sucrase": "^3.29.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }
