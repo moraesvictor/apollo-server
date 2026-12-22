@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test \"test/*.test.js\"",
     "dev": "nodemon -r sucrase/register src/index.js",
     "server": "json-server --watch db.json"
   },
