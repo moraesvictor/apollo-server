@@ -4,7 +4,7 @@ import { makeDataLoader } from './utils/dataloader.js';
 import { PostDataSource } from './post/dataSource.js';
 import { UserDataSource } from './user/dataSource.js';
 
-export const createContext = () => {
+export const createContext = ({ cache }) => {
   return {
     makeUserDataLoader: makeDataLoader(
       (_) => getRoute(fetch)(_, 'users'),
@@ -25,8 +25,8 @@ export const createContext = () => {
     // em um JSON e todo esse procedimento padrão. A classe DataSource já nos proporciona os métodos.
     // Além disso, existem algumas conveniências realcionadas a conversão de URL
     dataSources: {
-      postsDataSource: new PostDataSource(),
-      userDataSource: new UserDataSource(),
+      postsDataSource: new PostDataSource({ cache }),
+      userDataSource: new UserDataSource({ cache }),
     },
   };
 };

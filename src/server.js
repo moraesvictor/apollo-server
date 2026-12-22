@@ -13,7 +13,7 @@ export const startServer = async ({ port }) => {
     listen: { port },
     // Através do context é possível compartilhar
     // a mesma função/objeto/dado dentre seus inúmeros resolvers.
-    context: async () => createContext(),
+    context: async () => createContext({ cache: server.cache }),
   });
 
   return { server, url };

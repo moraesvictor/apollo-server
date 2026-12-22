@@ -5,8 +5,8 @@ import { RESTDataSource } from '@apollo/datasource-rest';
  * para realizar os métodos HTTP de uma API Rest e fazer o CRUD de posts de usuários
  */
 export class PostDataSource extends RESTDataSource {
-  constructor() {
-    super();
+  constructor(options) {
+    super(options);
     this.baseURL = `${process.env.API_URL}/posts/`;
   }
 
