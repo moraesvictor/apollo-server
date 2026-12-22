@@ -7,7 +7,7 @@
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
     "dev": "node --watch src/index.js",
-    "server": "json-server --watch db.json --port 3000",
+    "server": "json-server --watch db.json",
     "start": "node src/index.js",
     "lint": "eslint . && prettier --check src test eslint.config.js"
   },
